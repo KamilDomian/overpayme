@@ -1,0 +1,35 @@
+// Root build.gradle for multi-project build
+plugins {
+    id 'base'
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'com.example'
+    version = '0.0.1-SNAPSHOT'
+
+    sourceCompatibility = '17'
+
+    tasks.withType(JavaCompile) {
+        options.encoding = 'UTF-8'
+    }
+}
+
+// Ensure we don't try to create a wrapper task when one already exists (avoids duplicate-task error)
+if (!tasks.findByName('wrapper')) {
+    task wrapper(type: Wrapper) {
+        gradleVersion = '8.6'
+    }
+} else {
+    tasks.named('wrapper') {
+        // configure existing wrapper task to use the desired Gradle version
+        gradleVersion = '8.6'
+    }
+}

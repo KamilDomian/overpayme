@@ -1,0 +1,26 @@
+<form (ngSubmit)="submit()">
+  <label>
+    Nazwa kredytu
+    <input [(ngModel)]="model.name" name="name" required>
+  </label>
+  <label>
+    Kwota (PLN)
+    <input type="number" [(ngModel)]="model.principal" name="principal" required>
+  </label>
+  <label>
+    Oprocentowanie roczne (%)
+    <input type="number" step="0.01" [(ngModel)]="model.annualInterestRate" name="rate" required>
+  </label>
+  <label>
+    Okres (miesiące)
+    <input type="number" [(ngModel)]="model.termInMonths" name="term" required>
+  </label>
+  <label>
+    Typ rat
+    <select [(ngModel)]="model.installmentType" name="installmentType">
+      <option value="EQUAL">Równe</option>
+      <option value="DECREASING">Malejące</option>
+    </select>
+  </label>
+  <button type="submit" [disabled]="saving">Zapisz</button>
+</form>

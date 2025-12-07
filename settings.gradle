@@ -1,0 +1,7 @@
+// settings.gradle - root project settings for multi-project build
+rootProject.name = 'overpayme'
+
+// include the existing subproject in loan-overpayment-app
+include 'loan-overpayment-app'
+project(':loan-overpayment-app').projectDir = file('loan-overpayment-app')
+

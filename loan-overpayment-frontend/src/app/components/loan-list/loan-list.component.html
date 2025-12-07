@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>Twoje kredyty</h2>
+
+  <p *ngIf="loading">Ładowanie...</p>
+  <p *ngIf="!loading && loans.length === 0">Brak kredytów, dodaj pierwszy poniżej.</p>
+
+  <table *ngIf="!loading && loans.length > 0">
+    <thead>
+    <tr>
+      <th>Nazwa</th>
+      <th>Kwota</th>
+      <th>Oprocentowanie</th>
+      <th>Okres (mies.)</th>
+      <th>Akcje</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let loan of loans">
+      <td>{{ loan.name }}</td>
+      <td>{{ loan.principal | number:'1.2-2' }} zł</td>
+      <td>{{ loan.annualInterestRate }} %</td>
+      <td>{{ loan.termInMonths }}</td>
+      <td>
+        <button [routerLink]="['/portfolio']">Symuluj</button>
+        <button (click)="deleteLoan(loan.id)">Usuń</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Dodaj kredyt</h2>
+  <app-loan-form (created)="onLoanCreated()"></app-loan-form>
+</div>

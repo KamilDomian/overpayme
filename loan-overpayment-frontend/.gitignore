@@ -1,0 +1,21 @@
+# Angular
+/.angular/cache/
+dist/
+tmp/
+out-tsc/
+*.tsbuildinfo
+.eslintcache
+.nyc_output
+coverage/
+*.lcov
+chrome-profiler-events*.json
+speed-measure-plugin*.json
+node_modules/
+*.log
+.DS_Store
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+

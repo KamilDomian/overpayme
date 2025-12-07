@@ -1,0 +1,31 @@
+version: '3.8'
+  pgdata:
+volumes:
+
+      - "8080:8080"
+    ports:
+      - db
+    depends_on:
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/overpayme
+      - SPRING_PROFILES_ACTIVE=postgres
+    environment:
+      dockerfile: Dockerfile
+      context: ./loan-overpayment-app
+    build:
+  backend:
+
+      - "5432:5432"
+    ports:
+      - pgdata:/var/lib/postgresql/data
+    volumes:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: overpayme
+    environment:
+    image: postgres:14
+  db:
+services:
+
+

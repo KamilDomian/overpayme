@@ -1,0 +1,52 @@
+<div class="card">
+  <h2>Symulacja portfela</h2>
+
+  <div>
+    <h3>Wybierz kredyty</h3>
+    <div *ngFor="let loan of loans">
+      <label>
+        <input type="checkbox"
+               [checked]="selectedLoanIds.includes(loan.id!)"
+               (change)="toggleLoanSelection(loan.id!)">
+        {{ loan.name }} — {{ loan.principal | number:'1.0-0' }} zł, {{ loan.annualInterestRate }}%
+      </label>
+    </div>
+  </div>
+
+  <div style="margin-top: 1rem;">
+    <h3>Strategia</h3>
+    <label>
+      Typ strategii
+      <select [(ngModel)]="strategy" name="strategy">
+        <option value="SINGLE_LOAN_FIXED_MONTHLY">Pojedynczy kredyt – stała nadpłata</option>
+        <option value="PORTFOLIO_AVALANCHE">Portfel – avalanche (najwyższe oprocentowanie)</option>
+        <option value="PORTFOLIO_SNOWBALL">Portfel – snowball (najmniejszy kapitał)</option>
+        <option value="PORTFOLIO_CUSTOM_PRIORITY">Portfel – niestandardowa kolejność (wg zaznaczeń)</option>
+      </select>
+    </label>
+    <label>
+      Miesięczna kwota nadpłaty (PLN)
+      <input type="number" [(ngModel)]="overpaymentBudget" name="overpaymentBudget">
+    </label>
+    <label>
+      Od którego miesiąca zacząć nadpłatę
+      <input type="number" [(ngModel)]="startMonth" name="startMonth" min="1">
+    </label>
+
+    <button (click)="runSimulation()">Symuluj</button>
+  </div>
+</div>
+
+<div class="card" *ngIf="loading">
+  <p>Liczenie symulacji...</p>
+</div>
+
+<div class="card" *ngIf="result && !loading">
+  <h2>Wyniki</h2>
+  <p>Odsetki bez nadpłat: {{ result.totalInterestWithoutOverpayment | number:'1.2-2' }} zł</p>
+  <p>Odsetki z nadpłatą: {{ result.totalInterestWithOverpayment | number:'1.2-2' }} zł</p>
+  <p>Oszczędność na odsetkach: {{ result.savingsOnInterest | number:'1.2-2' }} zł</p>
+  <p>Okres bez nadpłat: {{ result.monthsWithoutOverpayment }} mies.</p>
+  <p>Okres z nadpłatą: {{ result.monthsWithOverpayment }} mies.</p>
+  <p>Skrócenie okresu spłaty: {{ result.monthsShorter }} mies.</p>
+</div>
